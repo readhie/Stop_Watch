@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background-color:#f2f2f2;
+}
+
+body>div{
+    width:350px;
+    padding:20px;
+    border:2px solid black;
+    background:white;
+}
+
+.title{
+    text-align:center;
+    font-size:25px;
+    margin-bottom:20px;
+}
+
+.timer{
+    text-align:center;
+    font-size:35px;
+    border:2px solid black;
+    padding:15px;
+    margin-bottom:20px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.buttons button{
+    padding:8px 12px;
+    cursor:pointer;
+}
+
+.laps{
+    border:2px solid black;
+    height:180px;
+    overflow-y:auto;
+    padding:10px;
+}
+
+.laps ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.laps li{
+    padding:5px 0;
+    border-bottom:1px solid #ccc;
+}
+    </style>
+</head>
+<body>
+    <div>
+        <div class="title">
+            <p>Stop Watch</p>
+        </div>
+        <div class="timer">
+            <p>00:00:00:00</p>
+        </div>
+        <div class="buttons">
+            <button class="start-btn">Start</button>
+            <button class="stop-btn">Stop</button>
+            <button class="reset-btn">Reset</button>
+            <button class="laps-btn">Laps</button>
+        </div>
+        <div class="laps">
+            <ul></ul>
+        </div>
+    </div>
+
+    <script>
+        const display=document.querySelector(".timer p");
+        const startBtn=document.querySelector(".start-btn");
+        const stopBtn=document.querySelector(".stop-btn");
+        const resetBtn=document.querySelector(".reset-btn");
+        const lapBtn=document.querySelector(".laps-btn");
+        const lapList=document.querySelector(".laps ul");
+
+        let hours=0;
+        let minutes=0;
+        let seconds=0;
+        let milliseconds=0;
+
+        let interval;
+        let running=false;
+        startBtn.addEventListener("click",function(){
+            if(!running){
+                interval=setInterval(startStopwatch,10);
+                running=true;
+            }
+        });
+
+        function startStopwatch(){
+            milliseconds++;
+            if(milliseconds==100){
+                milliseconds=0;
+                seconds++;
+            }
+            if(seconds==60){
+                seconds=0;
+                minutes++;
+            }
+            if(minutes==60){
+                minutes=0;
+                hours++;
+            }
+            updateDisplay();
+        }
+
+        stopBtn.addEventListener("click",function(){
+            clearInterval(interval);
+            running=false;
+        });
+
+        resetBtn.addEventListener("click",function(){
+            clearInterval(interval);
+            running=false;
+            hours=0;
+            minutes=0;
+            seconds=0;
+            milliseconds=0;
+
+            updateDisplay();
+        })
+
+        function updateDisplay(){
+            let h=hours;
+            let m=minutes;
+            let s=seconds;
+            let ms=milliseconds;
+            if(h<10)h="0"+h;
+            if(m<10)m="0"+m;
+            if(s<10)s="0"+s;
+            if(ms<10)ms="0"+ms;
+            display.innerText=h+":"+m+":"+s+":"+ms;
+        }
+
+        let lapNumber=1;
+        lapBtn.addEventListener("click",function(){
+            if(!running){
+                return;
+            }
+            let li=document.createElement("li");
+            li.innerText="Lap"+lapNumber+":"+display.innerText;
+            lapList.appendChild(li);
+            lapNumber++;
+        })
+
+    </script>
+</body>
+</html>
